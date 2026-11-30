@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "watchlog-mcp",
+  "display_name": "Watchlog",
+  "version": "0.1.0",
+  "description": "Watchlog watch price tracking API for Claude.",
+  "long_description": "Track watch prices, by reference number or single listing, with a scheduled watchlist, price history and alerts.\n\nWatch brand and model names are trademarks of their respective owners. Watchlog is an independent service, not affiliated with any watch brand, dealer or marketplace.",
+  "author": {
+    "name": "Watchlog",
+    "email": "contact@watchlog.dev",
+    "url": "https://www.watchlog.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/watchlogdev/watchlog-mcp"
+  },
+  "homepage": "https://www.watchlog.dev",
+  "documentation": "https://github.com/watchlogdev/watchlog-mcp#readme",
+  "support": "mailto:contact@watchlog.dev",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "WATCHLOG_API_KEY": "${user_config.WATCHLOG_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "check_product",
+      "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=t…"
+    },
+    {
+      "name": "untrack_product",
+      "description": "Removes the product and its price history."
+    },
+    {
+      "name": "get_account",
+      "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on…"
+    },
+    {
+      "name": "get_price_history",
+      "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this reference on this marketplace, including those made before you added it, so a produc…"
+    },
+    {
+      "name": "get_watch_history",
+      "description": "Every price Watchlog read for a reference or listing id in a currency over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A model with filters (126…"
+    },
+    {
+      "name": "list_products",
+      "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with watch_id (and marketplace) to know if a product is tracked, or with filter to get the same li…"
+    },
+    {
+      "name": "search_watches",
+      "description": "Watch models matching the keywords first (watch_id is their reference number, price the lowest asking price last seen across the whole market), then current listings (watch_id is the listing id, pric…"
+    },
+    {
+      "name": "track_product",
+      "description": "Adds a watch to your watchlist: a model by its reference number (126610LN), priced at the lowest asking price among the current listings that match its filters, with how many there are as stock; or o…"
+    },
+    {
+      "name": "update_product",
+      "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back on the market, target price) email for the first 5 products added among the act…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "watchlog",
+    "watch-prices",
+    "price-tracking",
+    "price-history",
+    "luxury-watches"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "WATCHLOG_API_KEY": {
+      "type": "string",
+      "title": "Watchlog API key",
+      "description": "Your API key from https://www.watchlog.dev/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

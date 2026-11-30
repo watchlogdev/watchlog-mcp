@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.watchlog/mcp",
+  "title": "Watchlog",
+  "description": "Track watch prices, by reference number or single listing, with a scheduled watchlist, price histor…",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.watchlog.dev",
+  "repository": {
+    "url": "https://github.com/watchlogdev/watchlog-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@watchlogdev/mcp",
+      "version": "0.1.0",
+      "environmentVariables": [
+        {
+          "name": "WATCHLOG_API_KEY",
+          "description": "Watchlog API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.watchlog.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your Watchlog API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
