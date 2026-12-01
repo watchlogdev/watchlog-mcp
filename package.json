@@ -6,7 +6,7 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "bin": {
-    "watchlog-mcp": "./dist/stdio.js"
+    "watchlog-mcp": "dist/stdio.js"
   },
   "exports": {
     ".": {

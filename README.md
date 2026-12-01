@@ -1,5 +1,7 @@
 # Watchlog MCP Server
 
+[![watchlogdev/watchlog-mcp MCP server](https://glama.ai/mcp/servers/watchlogdev/watchlog-mcp/badges/score.svg)](https://glama.ai/mcp/servers/watchlogdev/watchlog-mcp)
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [Watchlog](https://www.watchlog.dev) watch price tracking API.
 
 Track watch prices, by reference number or single listing, with a scheduled watchlist, price history and alerts.
