@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "watchlog-mcp",
   "display_name": "Watchlog",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "Watchlog watch price tracking API for Claude.",
   "long_description": "Track watch prices, by reference number or single listing, with a scheduled watchlist, price history and alerts.\n\nWatch brand and model names are trademarks of their respective owners. Watchlog is an independent service, not affiliated with any watch brand, dealer or marketplace.",
   "author": {

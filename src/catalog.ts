@@ -298,20 +298,20 @@ export const CATALOG: readonly EndpointEntry[] = [
         required: false,
         description:
           "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
-        default: 1440,
       },
       {
         name: "alert_on_drop",
         type: "boolean",
         required: false,
         description:
-          "Email when the price drops or the product is back in stock (on the free plan, for the first 5 products with an alert)",
+          "Email when the price drops or the product is back on the market (on the free plan, for the first 5 products with an alert)",
       },
       {
         name: "paused",
         type: "boolean",
         required: false,
-        description: "Stop checking (and charging) for now; false resumes",
+        description:
+          "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)",
       },
     ],
     hints: {
